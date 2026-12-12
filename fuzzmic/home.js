@@ -7,7 +7,7 @@
     var ocupado = false;
 
     document.querySelectorAll('[data-fm-get]').forEach(function (boton) {
-        boton.addEventListener('click', function () {
+        function pedir() {
             if (ocupado) return;
             ocupado = true;
             boton.setAttribute('aria-busy', 'true');
@@ -26,6 +26,7 @@
             var espera = setTimeout(function () { terminar(true); }, 8000);
             if (!window.ikAddToCart) return terminar(true);
             window.ikAddToCart(ID).then(function () { terminar(false); }, function () { terminar(true); });
-        });
+        }
+        boton.addEventListener('click', function () { window.ikFollowGate(pedir); });
     });
 })();

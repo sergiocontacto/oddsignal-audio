@@ -193,3 +193,11 @@ body:not(.ik-home) .ik-top { position: sticky; top: 0; }
     .ik-nav--resources { margin-left: calc(var(--u) * 28); }
     .ik-nav--support { margin-left: calc(var(--u) * 32); }
 }
+
+/* ---------- descargas gratis: seguir antes en Instagram ---------- */
+.ik-free { min-height: 44px; padding: 12px 28px; font-size: 14px; line-height: 1.4; border-radius: 9px; }
+.ik-free--large { padding: 15px 36px; font-size: 17px; }
+.ik-follow__steps { display: flex; flex-direction: column; gap: 10px; margin: 20px 0 8px; }
+.ik-follow__steps .ik-btn { height: 48px; font-size: 16px; border-radius: 8px; text-decoration: none; }
+.ik-follow__steps a.ik-btn { color: var(--ik-ink); }
+.ik-follow__steps .ik-btn:disabled { transform: none; filter: none; }

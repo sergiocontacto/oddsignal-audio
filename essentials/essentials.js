@@ -27,7 +27,7 @@ window.OE_TIENDA = {
         if (window.ikAddToCart) return Promise.resolve();
         return new Promise(function (resolve, reject) {
             var script = document.createElement('script');
-            script.src = 'buy-button.js?v=10';
+            script.src = 'buy-button.js?v=11';
             script.onload = resolve;
             script.onerror = reject;
             document.body.appendChild(script);
@@ -56,7 +56,9 @@ window.OE_TIENDA = {
     }
 
     document.querySelectorAll('button[data-oe-os]').forEach(function (boton) {
-        boton.addEventListener('click', function () { pedir(boton); });
+        boton.addEventListener('click', function () {
+            window.ikFollowGate(function () { pedir(boton); });
+        });
     });
 
     var aviso = document.querySelector('[data-oe-mobile]');

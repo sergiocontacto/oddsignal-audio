@@ -159,6 +159,24 @@
     });
   };
 
+  function botonGratis(node, productId, texto) {
+    var boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'ik-btn ik-free' + (node.getAttribute('data-style') === 'solid' ? ' ik-free--large' : '');
+    boton.textContent = texto;
+    var ocupado = false;
+    function pedir() {
+      if (ocupado) return;
+      ocupado = true;
+      boton.setAttribute('aria-busy', 'true');
+      window.ikAddToCart(productId)
+        .catch(function () { window.location.href = 'https://bdf1pk-21.myshopify.com/cart'; })
+        .then(function () { ocupado = false; boton.removeAttribute('aria-busy'); });
+    }
+    boton.addEventListener('click', function () { window.ikFollowGate(pedir); });
+    node.appendChild(boton);
+  }
+
   function ShopifyBuyInit() {
     var client = ShopifyBuy.buildClient({
       domain: 'bdf1pk-21.myshopify.com',
@@ -170,8 +188,8 @@
       shopResolve({ client: client, cart: cart });
       var products = [
         { id: '15647380701508', nodeId: 'product-component-evoraverb', buttonText: 'Buy Now' },
-        { id: '15651571532100', nodeId: 'product-component-odddist', buttonText: 'Download' },
-        { id: '15656714142020', nodeId: 'product-component-evoraverb-demo', buttonText: 'Download Free' },
+        { id: '15651571532100', nodeId: 'product-component-odddist', buttonText: 'Download', free: true },
+        { id: '15656714142020', nodeId: 'product-component-evoraverb-demo', buttonText: 'Download Free', free: true },
       ];
       products.forEach(function (p) {
         var node = document.getElementById(p.nodeId);
@@ -184,6 +202,9 @@
         if (typeof translations !== 'undefined') {
           buttonText = translations[currentLang][buttonText] || buttonText;
         }
+        // Los gratis llevan boton propio en vez del de Shopify: el de Shopify
+        // va en un iframe y no deja pedir antes el seguimiento en Instagram.
+        if (p.free) return botonGratis(node, p.id, buttonText);
         ui.createComponent('product', {
           id: p.id,
           node: node,
